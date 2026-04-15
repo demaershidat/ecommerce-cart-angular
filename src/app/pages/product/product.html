@@ -1,0 +1,30 @@
+<div class="container">
+
+  <input
+    type="text"
+    placeholder="Search products..."
+    (input)="onSearch($event)"
+    class="search-input"
+  />
+
+  <div *ngIf="loading">Loading...</div>
+
+  <div class="grid">
+
+    <div class="card" *ngFor="let p of (filteredProducts$ | async)">
+
+      <img [src]="p.image" [alt]="p.title">
+
+      <h3>{{ p.title }}</h3>
+
+      <p class="price">{{ p.price | currencyPipe }}</p>
+
+      <button (click)="addToCart(p)">
+        Add to Cart
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

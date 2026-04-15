@@ -1,0 +1,38 @@
+<div class="container cart-page">
+
+  <h2>Shopping Cart</h2>
+
+  <div class="cart-list">
+
+    <div class="cart-item" *ngFor="let item of (cart$ | async)">
+
+      <img [src]="item.image">
+
+      <div class="info">
+        <h3>{{ item.title }}</h3>
+        <p>{{ item.price | currencyPipe }}</p>
+      </div>
+
+      <div class="quantity">
+
+        <button (click)="decrease(item)">-</button>
+
+        <span>{{ item.quantity }}</span>
+
+        <button (click)="increase(item)">+</button>
+
+      </div>
+
+      <button class="remove" (click)="remove(item.id)">
+        Remove
+      </button>
+
+    </div>
+
+  </div>
+
+  <button class="clear-btn" (click)="clear()">
+    Clear Cart
+  </button>
+
+</div>

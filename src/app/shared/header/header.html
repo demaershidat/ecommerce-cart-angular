@@ -1,0 +1,22 @@
+<header class="header">
+  <div class="container header-wrapper">
+
+    <a routerLink="/" class="logo">
+      Shop Store
+    </a>
+
+    <nav class="nav">
+
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Products
+      </a>
+
+      <a routerLink="/cart" routerLinkActive="active" class="cart">
+        🛒 Cart
+        <span class="badge">{{ count$ | async }}</span>
+      </a>
+
+    </nav>
+
+  </div>
+</header>
